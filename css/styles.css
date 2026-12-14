@@ -1,0 +1,331 @@
+:root {
+  --bg-canvas: #EDF2FA;
+  --bg-wash: #DCE7FA;
+  --surface: #FFFFFF;
+  --surface-tint: #F2F6FD;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --accent: #2563EB;
+  --accent-soft: #EFF6FF;
+  --border-subtle: #E2E8F4;
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-premium: cubic-bezier(0.19, 1, 0.22, 1);
+  --motion-fast: 280ms;
+  --motion-normal: 450ms;
+  --motion-slow: 700ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 85% 6%, rgba(37, 99, 235, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 10% 35%, rgba(96, 165, 250, 0.12), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 80% 72%, rgba(37, 99, 235, 0.10), transparent 65%);
+  color: var(--text-primary);
+  overflow-x: clip;
+  line-height: 1.65;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Fluid Editorial Typography Scale using clamp() */
+.text-hero-fluid {
+  font-size: clamp(2.25rem, 4.1vw + 0.95rem, 4.15rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.text-h2-fluid {
+  font-size: clamp(1.75rem, 2.5vw + 0.8rem, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.text-h3-fluid {
+  font-size: clamp(1.15rem, 1.1vw + 0.75rem, 1.5rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+/* Crisp Floating Sheet Surface matching reference taste */
+.sheet-card {
+  background-color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.045);
+}
+
+/* Layered Cobalt Glass Stack for Hero Right Visual */
+.cobalt-glass-panel {
+  background: linear-gradient(145deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.cobalt-glass-layer {
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.45), rgba(37, 99, 235, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Touch Target Accessibility Baseline (44x44px minimum) */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* =====================================================================
+   PREMIUM GPU-ACCELERATED MICRO INTERACTIONS
+   Smooth motion, natural easing & optimized transitions
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* NAVIGATION UNDERLINE */
+  .nav-link-line {
+    position: relative;
+  }
+
+  .nav-link-line::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 6px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 550ms var(--ease-organic);
+    pointer-events: none;
+  }
+
+  .nav-link-line:hover::after,
+  .nav-link-line.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* PRIMARY CTA BUTTON */
+  .btn-sweep,
+  .btn-sweep-dark {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 450ms var(--ease-organic),
+      color 350ms var(--ease-smooth),
+      box-shadow 450ms var(--ease-smooth);
+    transform: translateZ(0);
+  }
+
+  .btn-sweep::before,
+  .btn-sweep-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translate3d(0, 102%, 0);
+    transition: transform 650ms var(--ease-premium);
+  }
+
+  .btn-sweep::before {
+    background-color: var(--accent);
+  }
+
+  .btn-sweep-dark::before {
+    background-color: var(--text-primary);
+  }
+
+  .btn-sweep:hover::before,
+  .btn-sweep:focus-visible::before,
+  .btn-sweep-dark:hover::before,
+  .btn-sweep-dark:focus-visible::before {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .btn-sweep:hover,
+  .btn-sweep-dark:hover {
+    color: #FFFFFF;
+  }
+
+  .btn-sweep:active,
+  .btn-sweep-dark:active {
+    transform: scale(0.975);
+    transition-duration: 120ms;
+  }
+
+  /* ICON MICRO INTERACTIONS */
+  .icon-react {
+    transition: transform 500ms var(--ease-organic);
+  }
+
+  .group:hover .icon-react-diagonal {
+    transform: translate3d(3px, -3px, 0);
+  }
+
+  .group:hover .icon-react-right {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  /* CARD HOVER */
+  .card-gpu {
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 620ms var(--ease-organic),
+      border-color 450ms var(--ease-smooth);
+  }
+
+  .card-gpu:hover {
+    transform: translate3d(0, -5px, 0);
+  }
+
+  /* IMAGE ZOOM */
+  .card-img-zoom {
+    transform: scale(1);
+    transition: transform 1000ms var(--ease-premium);
+  }
+
+  .group:hover .card-img-zoom {
+    transform: scale(1.055);
+  }
+
+  /* HERO GLASS STACK */
+  .hero-stack-front {
+    transform: translate3d(0, 0, 0);
+    transition: transform 850ms var(--ease-organic);
+  }
+
+  .hero-stack-wrap:hover .hero-stack-front {
+    transform: translate3d(0, -8px, 0) rotate(-0.6deg);
+  }
+
+  .hero-stack-float {
+    transform: translate3d(0, 0, 0);
+    transition: transform 900ms var(--ease-organic);
+  }
+
+  .hero-stack-wrap:hover .hero-stack-float {
+    transform: translate3d(-5px, -12px, 0);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar-gpu {
+    transform-origin: left center;
+    transition: transform 850ms var(--ease-organic);
+  }
+
+  .progress-line-vertical {
+    transform-origin: top center;
+  }
+
+  /* PULSE RING */
+  @keyframes pulseRing {
+    0% {
+      transform: scale(1);
+      opacity: 0.65;
+    }
+    75% {
+      opacity: 0.15;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  .pulse-ring {
+    animation: pulseRing 2.8s cubic-bezier(0.2, 0.65, 0.3, 1) infinite;
+  }
+
+  /* MOBILE MENU */
+  .mobile-menu-transition {
+    transition:
+      opacity 450ms var(--ease-organic),
+      transform 550ms var(--ease-organic);
+  }
+
+  /* GENERAL INTERACTION */
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-gpu,
+  .hero-stack-front,
+  .hero-stack-float {
+    transform: none !important;
+  }
+}
